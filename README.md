@@ -140,7 +140,7 @@ that start with its name.
 - There are no schema migrations. A process killed during first-time setup can leave a database
   that is rejected; delete it and run `init` again.
 - The web page has no status filter or lock controls, and it has no automated browser test.
-- Developed for Unix-like systems; CI runs on Linux only, so macOS is not verified here.
+- Developed for Unix-like systems; CI runs on Linux only. The tests also passed once by hand on macOS 27.
 - Not published to a package index.
 
 ## Licence
