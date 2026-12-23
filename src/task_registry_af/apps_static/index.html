@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task registry</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">LOCAL CONTROL PLANE / CODEX</p>
+        <h1>Task registry</h1>
+      </div>
+      <div class="health" id="health" aria-live="polite">checking registry...</div>
+    </header>
+
+    <main>
+      <section class="ledger" aria-labelledby="ledger-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXACT IDENTITIES</p>
+            <h2 id="ledger-title">Task ledger</h2>
+          </div>
+          <button id="refresh" type="button">Refresh</button>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+      </section>
+
+      <section class="detail" aria-labelledby="detail-title">
+        <p class="eyebrow">FLIGHT RECORDER</p>
+        <h2 id="detail-title">Selected task</h2>
+        <div id="task-detail" class="empty-state">Select an exact task binding.</div>
+      </section>
+
+      <aside class="forms" aria-label="Registry controls">
+        <details open>
+          <summary>Task binding</summary>
+          <form id="task-form">
+            <label>Matter ID<input name="matter_id" required></label>
+            <label>Host<input name="host" required></label>
+            <label>Exact task ID<input name="task_id" required></label>
+            <label>CWD<input name="cwd" required></label>
+            <label>Status
+              <select name="status" required>
+                <option value="setting_up">setting_up</option>
+                <option value="active" selected>active</option>
+                <option value="idle">idle</option>
+                <option value="blocked">blocked</option>
+                <option value="needs_user">needs_user</option>
+              </select>
+            </label>
+            <label>Expected stop<input name="expected_stop" required></label>
+            <fieldset>
+              <legend>Source lineage, all or none</legend>
+              <label>Source relation
+                <select name="source_relation">
+                  <option value="">root task</option>
+                  <option value="delegated_from">delegated_from</option>
+                  <option value="successor">successor</option>
+                </select>
+              </label>
+              <label>Source host<input name="source_host"></label>
+              <label>Source task ID<input name="source_task_id"></label>
+            </fieldset>
+            <button type="submit">Register exact binding</button>
+          </form>
+        </details>
+
+        <details>
+          <summary>Lifecycle observation</summary>
+          <form id="observation-form">
+            <label>Status
+              <select name="status" required>
+                <option>active</option><option>idle</option><option>blocked</option>
+                <option>needs_user</option><option>not_loaded</option>
+                <option>system_error</option><option>completed</option>
+                <option>failed</option><option>cancelled</option>
+              </select>
+            </label>
+            <label>Lifecycle cursor<input name="lifecycle_cursor" required></label>
+            <label>Evidence<textarea name="evidence" required></textarea></label>
+            <button type="submit">Append observation</button>
+          </form>
+        </details>
+
+        <details>
+          <summary>Nudge receipt</summary>
+          <form id="nudge-form">
+            <label>Automation run ID<input name="automation_run_id" required></label>
+            <input name="route" type="hidden" value="codex_app_send_message">
+            <label>Delivery
+              <select name="delivery_status" required>
+                <option>accepted</option><option>rejected</option><option>unknown</option>
+              </select>
+            </label>
+            <label>Delivery evidence<textarea name="delivery_evidence" required></textarea></label>
+            <label>Cursor after<input name="lifecycle_cursor_after"></label>
+            <label>Next check, ISO 8601<input name="next_check_at" required></label>
+            <button type="submit">Record receipt</button>
+          </form>
+        </details>
+        <p id="form-result" class="form-result" aria-live="polite"></p>
+      </aside>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
