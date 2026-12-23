@@ -4,6 +4,8 @@ task-registry-af is a small local registry that records which Codex task owns wh
 
 Started Fri 21 Aug 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![A list of made-up jobs shows which agent is waiting for an answer, a second agent is refused a job that is already taken, and the recorded history refuses to be deleted.](docs/demo.svg)
+
 It only records what you tell it. It does not start tasks, send messages or read transcripts.
 
 ## Requirements
